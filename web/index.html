@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MixMate · Pour control</title><meta name="description" content="Choose a coffee recipe, pour a custom amount or use the beam sensors.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=8"><script src="recipes.js?v=8" defer></script><script src="app.js?v=8" defer></script></head>
+<body>
+<header><a class="brand" href="./"><span class="brand-icon">m</span>MixMate</a><div class="connection"><span id="connection">Disconnected</span><button id="connect" class="secondary">Connect micro:bit</button></div></header>
+<main>
+<div class="intro"><p class="eyebrow">YOUR MIXING STATION</p><h1>A better way to pour.</h1><p>Choose a drink. MixMate pours each ingredient for you.</p></div>
+<div class="layout">
+<section class="control card" aria-labelledby="pour-title">
+<h2 id="pour-title">Make a drink</h2>
+<div class="modes" role="group" aria-label="Control mode">
+<button data-mode="recipes" class="mode selected" aria-pressed="true">Recipes</button>
+<button data-mode="custom" class="mode" aria-pressed="false">Custom pour</button>
+<button data-mode="sensors" class="mode" aria-pressed="false">Sensors</button>
+</div>
+<p class="ingredient-map">Left · Water &nbsp; Middle · Coffee &nbsp; Right · Milk</p>
+<div id="recipe-panel">
+<div class="recipes" role="group" aria-label="Coffee recipes">
+<button class="recipe selected" data-recipe="latte" aria-pressed="true"><strong>Latte-style</strong><span>30 mL milk · 15 mL coffee</span></button>
+<button class="recipe" data-recipe="au-lait" aria-pressed="false"><strong>Café au lait</strong><span>22.5 mL milk · 22.5 mL coffee</span></button>
+<button class="recipe" data-recipe="black" aria-pressed="false"><strong>Black coffee</strong><span>15 mL water · 30 mL coffee</span></button>
+<button class="recipe" data-recipe="light" aria-pressed="false"><strong>Light &amp; milky</strong><span>7.5 mL water · 25 mL milk · 12.5 mL coffee</span></button>
+</div>
+<p class="hint recipe-hint">45 mL class presets using regular brewed coffee. Pour sequence: water, then milk, then coffee. Unused ingredients are skipped.</p>
+</div>
+<div id="custom-panel" hidden>
+<fieldset id="pump-field"><legend>Choose an ingredient</legend><div class="pumps">
+<button type="button" class="pump selected" data-pump="1" aria-pressed="true"><span class="pump-name">Water</span><span class="pump-location">Left · Pump 1</span></button>
+<button type="button" class="pump" data-pump="2" aria-pressed="false"><span class="pump-name">Coffee</span><span class="pump-location">Middle · Pump 2</span></button>
+<button type="button" class="pump" data-pump="3" aria-pressed="false"><span class="pump-name">Milk</span><span class="pump-location">Right · Pump 3</span></button>
+</div></fieldset>
+<label class="amount-label" for="amount">How much?</label><div class="amount-box"><input id="amount" type="number" min="5" max="500" step="1" value="50" inputmode="numeric"><span>mL</span></div>
+<p class="hint">5–500 mL · Amount estimated from weight</p>
+</div>
+<div id="sensor-panel" hidden>
+<h3>Pour with the beams</h3>
+<p class="sensor-instructions">Zero your empty cup for a net weight reading. Point all three emitters away before enabling, then align one pair to pour and point it away to stop.</p>
+<div class="sensor-row"><span>Beam 1 · P0 <strong>Coffee</strong></span><span id="beam-0" class="sensor-label">Waiting</span></div>
+<div class="sensor-row"><span>Beam 2 · P1 <strong>Water</strong></span><span id="beam-1" class="sensor-label">Waiting</span></div>
+<div class="sensor-row"><span>Beam 3 · P2 <strong>Milk</strong></span><span id="beam-2" class="sensor-label">Waiting</span></div>
+<p class="hint recipe-hint">One pair at a time. Each sensor pour stops after 3 seconds. Point all pairs away before pouring again.</p>
+</div>
+<div id="bowl-controls">
+<div class="bowl-step"><div><strong>Set your empty bowl</strong><span>Keep it still on the tray, then zero the scale.</span></div><button id="tare" class="secondary" disabled>Zero bowl</button></div>
+</div>
+<button id="start" class="primary" disabled>Make Latte-style · 45 mL</button>
+<button id="stop" class="stop" hidden>Stop pouring</button>
+<p id="help" class="help">Connect your micro:bit to get started.</p>
+</section>
+<section class="monitor card" aria-labelledby="progress-title">
+<div class="monitor-top"><h2 id="progress-title">Live progress</h2><span id="stage" class="badge">Ready when you are</span></div>
+<div class="vessel-wrap"><div class="vessel" aria-hidden="true"><div id="liquid" class="liquid"></div><div class="measurement m1"></div><div class="measurement m2"></div><div class="measurement m3"></div></div><div class="pour-number"><span id="poured">0</span><small id="pour-unit">mL poured</small></div></div>
+<div class="progress-row"><span id="progress-label">Waiting for a pour</span><span id="percent">0%</span></div>
+<progress id="progress" max="100" value="0" aria-label="Pour progress"></progress>
+<ol id="recipe-steps" class="recipe-steps" aria-label="Recipe progress" hidden></ol>
+<div class="scale-readout"><span>Live scale weight</span><strong><span id="weight">—</span> <small>g</small></strong></div>
+<p id="notice" role="status" aria-live="polite">Your pour progress will appear here.</p>
+</section>
+</div>
+<footer><span>Fill left with water, middle with coffee, and right with milk. Keep outlets above the cup.</span><span>Button B on the micro:bit stops a pour.</span></footer>
+<details><summary>Connection help</summary><p>Open this page in desktop Chrome or Edge. Close miniterm with Ctrl+] before connecting, then choose the BBC micro:bit USB port. Copy the included <code>firmware/mixmate_web</code> folder into <code>software/apps/</code> in the course repository and run <code>make flash</code> from that folder.</p></details>
+</main>
+</body></html>
